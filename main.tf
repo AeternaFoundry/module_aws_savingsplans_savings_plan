@@ -6,5 +6,13 @@ resource "aws_savingsplans_savings_plan" "savingsplans_savings_plans" {
   purchase_time            = each.value.purchase_time
   tags                     = each.value.tags
   upfront_payment_amount   = each.value.upfront_payment_amount
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 

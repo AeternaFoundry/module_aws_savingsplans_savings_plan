@@ -8,6 +8,9 @@ Optional:
     - purchase_time
     - tags
     - upfront_payment_amount
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -16,6 +19,10 @@ EOT
     purchase_time            = optional(string)
     tags                     = optional(map(string))
     upfront_payment_amount   = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
   }))
 }
 
